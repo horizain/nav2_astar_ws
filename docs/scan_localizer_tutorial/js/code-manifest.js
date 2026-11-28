@@ -56,7 +56,7 @@
     {
       path: "include/scan_localizer/map_field.hpp",
       group: "geometry",
-      lines: 259,
+      lines: 262,
       chapter: "ch02",
       role: "OccupancyGrid 坐标换算与 MapField（EDT→SDF→似然场→swmax 金字塔）接口",
       symbols: [
@@ -95,7 +95,7 @@
     {
       path: "src/matchers.cpp",
       group: "matchers",
-      lines: 952,
+      lines: 1081,
       chapter: "ch04",
       role: "五种局部匹配器、未阻尼 Hessian 协方差、B&B 全局重定位与工厂实现",
       symbols: [
@@ -167,7 +167,7 @@
     {
       path: "src/localizer_core.cpp",
       group: "core",
-      lines: 758,
+      lines: 820,
       chapter: "ch07",
       role: "4D SE(2)+Bias EKF、Joseph 协方差、四道门控、静止锁死松弛与跳变保护实现",
       symbols: [
@@ -417,7 +417,7 @@
     {
       path: "test/test_localizer_core.cpp",
       group: "sim_test",
-      lines: 1664,
+      lines: 1735,
       chapter: "ch07",
       role: "4D EKF 零偏收敛、门控、走廊滑移、静止松弛与对称走廊防误跳单测 (14 cases)",
       symbols: [
