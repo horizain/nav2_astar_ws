@@ -21,37 +21,15 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq g++ libeigen3-dev libgtest-dev
+          sudo apt-get install -y -qq cmake g++ libeigen3-dev libgtest-dev
 
-      - name: Build & run all non-ROS scan_localizer gtest suites
-        working-directory: src/scan_localizer
+      - name: Build & run all non-ROS scan_localizer gtest suites via standalone CMake
         run: |
           set -e
-          mkdir -p /tmp/sloc_ci/obj
-          INC="-Iinclude -I/usr/include/eigen3"
-          FLAGS="-std=c++20 -O2 -Wall -Wextra -Wpedantic"
-          CORE_SRCS=$(python3 -c '
-          import re
-          txt = open("CMakeLists.txt", encoding="utf-8").read()
-          m = re.search(r"add_library\(scan_localizer_core\s+STATIC(.*?)\)", txt, re.S)
-          assert m, "scan_localizer_core not found in CMakeLists.txt"
-          print(" ".join(re.findall(r"src/[A-Za-z0-9_]+\.cpp", m.group(1))))
-          ')
-          echo "Discovered scan_localizer_core sources: $CORE_SRCS"
-          for f in $CORE_SRCS src/sim_world.cpp; do
-            base=$(basename "$f" .cpp)
-            g++ $FLAGS $INC -c "$f" -o "/tmp/sloc_ci/obj/$base.o"
-          done
-          for tf in test/test_*.cpp; do
-            base=$(basename "$tf" .cpp)
-            if [ "$base" = "test_localizer_node" ]; then
-              continue
-            fi
-            echo "=== Running $base ==="
-            g++ $FLAGS $INC /tmp/sloc_ci/obj/*.o "$tf" \
-              -lgtest -lgtest_main -lpthread -o "/tmp/sloc_ci/$base"
-            "/tmp/sloc_ci/$base" --gtest_brief=1
-          done
+          cmake -S src/scan_localizer -B /tmp/sloc_ci \
+            -DSLOC_BUILD_ROS=OFF -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/sloc_ci -j"$(nproc)"
+          ctest --test-dir /tmp/sloc_ci --output-on-failure
 
       - name: Verify tutorial code manifest, param parity, blackbox tool & doc links
         run: |
@@ -70,37 +48,18 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq g++ libeigen3-dev libgtest-dev
+          sudo apt-get install -y -qq cmake g++ libeigen3-dev libgtest-dev
 
       - name: Build & run all non-ROS scan_localizer tests under ASan + UBSan
-        working-directory: src/scan_localizer
         run: |
           set -e
-          mkdir -p /tmp/sloc_asan/obj
-          INC="-Iinclude -I/usr/include/eigen3"
-          FLAGS="-std=c++20 -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -Wall -Wextra -Wpedantic"
-          CORE_SRCS=$(python3 -c '
-          import re
-          txt = open("CMakeLists.txt", encoding="utf-8").read()
-          m = re.search(r"add_library\(scan_localizer_core\s+STATIC(.*?)\)", txt, re.S)
-          assert m, "scan_localizer_core not found in CMakeLists.txt"
-          print(" ".join(re.findall(r"src/[A-Za-z0-9_]+\.cpp", m.group(1))))
-          ')
-          for f in $CORE_SRCS src/sim_world.cpp; do
-            base=$(basename "$f" .cpp)
-            g++ $FLAGS $INC -c "$f" -o "/tmp/sloc_asan/obj/$base.o"
-          done
-          for tf in test/test_*.cpp; do
-            base=$(basename "$tf" .cpp)
-            if [ "$base" = "test_localizer_node" ]; then
-              continue
-            fi
-            echo "=== ASan/UBSan $base ==="
-            g++ $FLAGS $INC /tmp/sloc_asan/obj/*.o "$tf" \
-              -lgtest -lgtest_main -lpthread -o "/tmp/sloc_asan/$base"
-            ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 \
-              "/tmp/sloc_asan/$base" --gtest_brief=1
-          done
+          cmake -S src/scan_localizer -B /tmp/sloc_asan \
+            -DSLOC_BUILD_ROS=OFF -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DCMAKE_CXX_FLAGS="-O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined" \
+            -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+          cmake --build /tmp/sloc_asan -j"$(nproc)"
+          ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 \
+            ctest --test-dir /tmp/sloc_asan --output-on-failure
 
   aarch64-cross-compile:
     name: ARM64 (RK3399 NEON) Cross-Compile
@@ -112,27 +71,16 @@ jobs:
       - name: Install aarch64 toolchain, QEMU & Eigen3
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq g++-aarch64-linux-gnu qemu-user-static libeigen3-dev
+          sudo apt-get install -y -qq cmake g++-aarch64-linux-gnu qemu-user-static libeigen3-dev
 
       - name: Cross-compile scan_localizer_core & run ARM64 NEON smoke test under QEMU
-        working-directory: src/scan_localizer
         run: |
           set -e
-          mkdir -p /tmp/sloc_arm64
-          INC="-Iinclude -I/usr/include/eigen3"
-          FLAGS="-std=c++20 -O2 -Wall -Wextra -Wpedantic"
-          CORE_SRCS=$(python3 -c '
-          import re
-          txt = open("CMakeLists.txt", encoding="utf-8").read()
-          m = re.search(r"add_library\(scan_localizer_core\s+STATIC(.*?)\)", txt, re.S)
-          assert m, "scan_localizer_core not found in CMakeLists.txt"
-          print(" ".join(re.findall(r"src/[A-Za-z0-9_]+\.cpp", m.group(1))))
-          ')
-          echo "Cross-compiling ARM64 sources: $CORE_SRCS"
-          for f in $CORE_SRCS src/sim_world.cpp; do
-            base=$(basename "$f" .cpp)
-            aarch64-linux-gnu-g++ $FLAGS $INC -c "$f" -o "/tmp/sloc_arm64/$base.o"
-          done
+          cmake -S src/scan_localizer -B /tmp/sloc_arm64 \
+            -DSLOC_BUILD_ROS=OFF -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=aarch64 \
+            -DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++
+          cmake --build /tmp/sloc_arm64 --target scan_localizer_core scan_localizer_sim_lib -j"$(nproc)"
           cat << 'NEON_EOF' > /tmp/sloc_arm64/neon_smoke.cpp
           #include <cmath>
           #include <iostream>
@@ -166,8 +114,12 @@ jobs:
             return 0;
           }
           NEON_EOF
-          aarch64-linux-gnu-g++ $FLAGS $INC -static /tmp/sloc_arm64/*.o \
-            /tmp/sloc_arm64/neon_smoke.cpp -lpthread -o /tmp/sloc_arm64/neon_smoke
+          aarch64-linux-gnu-g++ -std=c++20 -O2 -Wall -Wextra -Wpedantic \
+            -Isrc/scan_localizer/include -I/usr/include/eigen3 -static \
+            /tmp/sloc_arm64/neon_smoke.cpp \
+            /tmp/sloc_arm64/libscan_localizer_sim_lib.a \
+            /tmp/sloc_arm64/libscan_localizer_core.a \
+            -lpthread -o /tmp/sloc_arm64/neon_smoke
           qemu-aarch64-static /tmp/sloc_arm64/neon_smoke
 
   ros2-jazzy-scan-localizer:
