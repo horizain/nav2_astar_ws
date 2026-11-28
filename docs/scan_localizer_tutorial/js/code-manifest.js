@@ -202,7 +202,7 @@
     {
       path: "include/scan_localizer/localizer_node.hpp",
       group: "ros",
-      lines: 267,
+      lines: 275,
       chapter: "ch08",
       role: "ROS 2 Jazzy Lifecycle 组件节点接口、回调组、快照与话题服务声明",
       symbols: [
@@ -223,7 +223,7 @@
     {
       path: "src/localizer_node.cpp",
       group: "ros",
-      lines: 1324,
+      lines: 1360,
       chapter: "ch08",
       role: "生命周期治理、锁外构场热切图、TF2 3D 外参、Odom 插值、热调参与 6×6 协方差发布",
       symbols: [
@@ -239,7 +239,7 @@
     {
       path: "src/localizer_node_params.cpp",
       group: "ros",
-      lines: 595,
+      lines: 707,
       desc: "LocalizerNode 全量参数声明、校验与动态热更新实现（从 localizer_node.cpp 拆分）",
       symbols: [
         { name: "LocalizerNode::declareParameters", range: "43-155", desc: "全量 66 项 ROS 2 参数声明" },
@@ -265,6 +265,16 @@
       role: "支持 use_composition True/False 分支与仿真闭环启动的 Launch 脚本",
       symbols: [
         { name: "generate_launch_description", range: "32-103", desc: "ComposableNodeContainer intra-process vs standalone" },
+      ],
+    },
+    {
+      path: "launch/localizer.launch.py",
+      group: "ros",
+      lines: 93,
+      chapter: "ch08",
+      role: "面向实机与 Nav2 集成的生产级 Launch 脚本（无仿真源）",
+      symbols: [
+        { name: "generate_launch_description", range: "27-90", desc: "支持 namespace / use_sim_time / autostart / use_composition" },
       ],
     },
     {
@@ -427,7 +437,7 @@
     {
       path: "test/test_localizer_node.cpp",
       group: "sim_test",
-      lines: 866,
+      lines: 883,
       chapter: "ch08",
       role: "ROS 2 Lifecycle 状态迁移、TF2 倒装雷达外参、6×6 协方差与热调参集成测试",
       symbols: [
