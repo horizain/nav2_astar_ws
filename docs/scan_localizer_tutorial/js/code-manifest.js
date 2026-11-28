@@ -270,7 +270,7 @@
     {
       path: "CMakeLists.txt",
       group: "ros",
-      lines: 233,
+      lines: 223,
       chapter: "ch08",
       role: "core / sim_lib / node_component / executable / 9 组 gtest 与严格编译告警配置",
       symbols: [
