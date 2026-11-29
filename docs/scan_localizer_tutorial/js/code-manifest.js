@@ -426,7 +426,7 @@
     {
       path: "src/sim_map_export.cpp",
       group: "sim_test",
-      lines: 115,
+      lines: 120,
       chapter: "ch01",
       role: "仓库仿真地图导出为 map_server PGM/YAML 并执行往返校验的 CLI 工具",
       symbols: [
@@ -436,7 +436,7 @@
     {
       path: "test/benchmark.cpp",
       group: "sim_test",
-      lines: 975,
+      lines: 981,
       chapter: "ch09",
       role: "E1–E10 全自动实验框架（精度/捕获/噪声/动态/走廊/密度/耗时/全局/轨线/IMU）",
       symbols: [
@@ -587,7 +587,7 @@
     {
       path: "src/blackbox_recorder.cpp",
       group: "core",
-      lines: 641,
+      lines: 643,
       chapter: "ch07",
       role: "黑匣子环形缓冲、SLOCBB01 二进制读写、JSON 摘要与后台配额轮转实现",
       symbols: [
@@ -598,7 +598,7 @@
     {
       path: "test/test_blackbox_recorder.cpp",
       group: "tests",
-      lines: 447,
+      lines: 448,
       chapter: "ch09",
       role: "黑匣子模块单元测试：二进制往返、前后窗切片、大点云降采样、冷却防风暴与磁盘配额",
       symbols: [
