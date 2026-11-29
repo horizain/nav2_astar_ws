@@ -206,7 +206,7 @@
     {
       path: "include/scan_localizer/map_field.hpp",
       group: "geometry",
-      lines: 268,
+      lines: 273,
       chapter: "ch02",
       role: "OccupancyGrid 坐标换算与 MapField（EDT→SDF→似然场→swmax 金字塔）接口",
       symbols: [
@@ -217,7 +217,7 @@
     {
       path: "src/map_field.cpp",
       group: "geometry",
-      lines: 821,
+      lines: 856,
       chapter: "ch02",
       role: "双向 Meijster/FH EDT、SDF 双线性梯度、似然场与 2^k 滑窗最大值栈构建",
       symbols: [
@@ -352,7 +352,7 @@
     {
       path: "include/scan_localizer/localizer_node.hpp",
       group: "ros",
-      lines: 326,
+      lines: 329,
       chapter: "ch08",
       role: "ROS 2 Jazzy Lifecycle 组件节点接口、回调组、快照与话题服务声明",
       symbols: [
@@ -373,7 +373,7 @@
     {
       path: "src/localizer_node.cpp",
       group: "ros",
-      lines: 1738,
+      lines: 1765,
       chapter: "ch08",
       role: "生命周期治理、锁外构场热切图、TF2 3D 外参、Odom 插值、热调参与 6×6 协方差发布",
       symbols: [
@@ -389,7 +389,7 @@
     {
       path: "src/localizer_node_params.cpp",
       group: "ros",
-      lines: 869,
+      lines: 883,
       desc: "LocalizerNode 全量参数声明、校验与动态热更新实现（从 localizer_node.cpp 拆分）",
       symbols: [
         { name: "LocalizerNode::declareParameters", range: "43-155", desc: "全量 66 项 ROS 2 参数声明" },
@@ -400,7 +400,7 @@
     {
       path: "config/localizer.yaml",
       group: "ros",
-      lines: 115,
+      lines: 118,
       chapter: "ch08",
       role: "全部 52 项节点生产参数默认值（含 autostart: false 对齐 Nav2）",
       symbols: [
@@ -410,7 +410,7 @@
     {
       path: "config/localizer_prod.yaml",
       group: "ros",
-      lines: 116,
+      lines: 119,
       chapter: "ch08",
       role: "量产开箱预设参数（开启恢复滞回、断流看门狗、黑匣子与持久化）",
       symbols: [
@@ -577,7 +577,7 @@
     {
       path: "test/test_map_field.cpp",
       group: "sim_test",
-      lines: 387,
+      lines: 418,
       chapter: "ch02",
       role: "edt1d 负截断边界、未知区 SDF、梯度精度与 swmax 金字塔单测 (10 cases)",
       symbols: [
