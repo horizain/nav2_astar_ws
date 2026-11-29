@@ -32,9 +32,39 @@
       ],
     },
     {
+      path: "include/scan_localizer/localizer_pipeline.hpp",
+      group: "core",
+      lines: 133,
+      chapter: "ch08",
+      role: "零 ROS 依赖的线程安全端到端定位编排外观类声明",
+      symbols: [
+        { name: "LocalizerPipeline", range: "60-118", desc: "双锁并发安全、去畸变、语义区与持久化一体化入口" },
+      ],
+    },
+    {
+      path: "src/localizer_pipeline.cpp",
+      group: "core",
+      lines: 413,
+      chapter: "ch08",
+      role: "LocalizerPipeline 非 ROS 宿主端到端定位编排实现",
+      symbols: [
+        { name: "LocalizerPipeline::process_scan", range: "190-290", desc: "单次扫描全链路去畸变、同步、匹配与持久化" },
+      ],
+    },
+    {
+      path: "test/test_localizer_pipeline.cpp",
+      group: "test",
+      lines: 106,
+      chapter: "ch09",
+      role: "LocalizerPipeline 端到端跟踪、持久化与多线程并发单测",
+      symbols: [
+        { name: "LocalizerPipelineTest", range: "30-98", desc: "非 ROS 宿主闭环与 TSan 并发验证" },
+      ],
+    },
+    {
       path: "include/scan_localizer/core_api.hpp",
       group: "core",
-      lines: 35,
+      lines: 36,
       chapter: "ch01",
       role: "稳定核心公共 API 单头聚合入口（零 ROS 依赖）",
       symbols: [
@@ -440,7 +470,7 @@
     {
       path: "CMakeLists.txt",
       group: "ros",
-      lines: 292,
+      lines: 296,
       chapter: "ch08",
       role: "core / sim_lib / node_component / executable / 9 组 gtest 与严格编译告警配置",
       symbols: [
