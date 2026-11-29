@@ -34,7 +34,7 @@
     {
       path: "include/scan_localizer/core_api.hpp",
       group: "core",
-      lines: 34,
+      lines: 35,
       chapter: "ch01",
       role: "稳定核心公共 API 单头聚合入口（零 ROS 依赖）",
       symbols: [
@@ -94,7 +94,7 @@
     {
       path: "include/scan_localizer/scan_filter.hpp",
       group: "core",
-      lines: 53,
+      lines: 57,
       chapter: "ch02",
       role: "可插拔激光前处理过滤接口（自遮挡裁剪 + 孤立飞点滤波）",
       symbols: [
@@ -104,7 +104,7 @@
     {
       path: "src/scan_filter.cpp",
       group: "core",
-      lines: 88,
+      lines: 92,
       chapter: "ch02",
       role: "车体自遮挡裁剪与邻域孤立飞点滤波实现",
       symbols: [
@@ -119,6 +119,36 @@
       role: "地图哈希、断电记忆与激光前处理单元测试",
       symbols: [
         { name: "PosePersistenceTest / ScanFilterTest", range: "27-101", desc: "验证 map_hash、原子读写与飞点过滤" },
+      ],
+    },
+    {
+      path: "include/scan_localizer/semantic_zone.hpp",
+      group: "core",
+      lines: 193,
+      chapter: "ch08",
+      role: "地图语义区域旁路策略接口（256位零堆分配位图、几何滞回与射线遮罩）",
+      symbols: [
+        { name: "SemanticZoneMap", range: "120-168", desc: "区域策略叠加、两级地图校验与点云遮罩" },
+      ],
+    },
+    {
+      path: "src/semantic_zone.cpp",
+      group: "core",
+      lines: 858,
+      chapter: "ch08",
+      role: "零第三方依赖 JSON 解析器、多边形滞回判定与语义区域策略实现",
+      symbols: [
+        { name: "load_semantic_zones_json", range: "550-700", desc: "支持 profiles 模板、overrides 与两级校验" },
+      ],
+    },
+    {
+      path: "test/test_semantic_zone.cpp",
+      group: "test",
+      lines: 361,
+      chapter: "ch09",
+      role: "语义区域解析、优先级叠加、几何滞回、状态机回退、点云遮罩与 JSON Fuzz 单测",
+      symbols: [
+        { name: "SemanticZoneTest", range: "110-280", desc: "覆盖全状态机边界与 100 轮变异 Fuzz" },
       ],
     },
     {
@@ -256,7 +286,7 @@
     {
       path: "include/scan_localizer/localizer_core.hpp",
       group: "core",
-      lines: 252,
+      lines: 253,
       chapter: "ch07",
       role: "ROS 无关核心状态机：4 状态各向异性 EKF [x,y,θ,b_g]^T、门控与多假设队列",
       symbols: [
@@ -302,7 +332,7 @@
     {
       path: "include/scan_localizer/localizer_node.hpp",
       group: "ros",
-      lines: 284,
+      lines: 297,
       chapter: "ch08",
       role: "ROS 2 Jazzy Lifecycle 组件节点接口、回调组、快照与话题服务声明",
       symbols: [
@@ -323,7 +353,7 @@
     {
       path: "src/localizer_node.cpp",
       group: "ros",
-      lines: 1429,
+      lines: 1546,
       chapter: "ch08",
       role: "生命周期治理、锁外构场热切图、TF2 3D 外参、Odom 插值、热调参与 6×6 协方差发布",
       symbols: [
@@ -339,7 +369,7 @@
     {
       path: "src/localizer_node_params.cpp",
       group: "ros",
-      lines: 782,
+      lines: 795,
       desc: "LocalizerNode 全量参数声明、校验与动态热更新实现（从 localizer_node.cpp 拆分）",
       symbols: [
         { name: "LocalizerNode::declareParameters", range: "43-155", desc: "全量 66 项 ROS 2 参数声明" },
@@ -350,7 +380,7 @@
     {
       path: "config/localizer.yaml",
       group: "ros",
-      lines: 105,
+      lines: 108,
       chapter: "ch08",
       role: "全部 52 项节点生产参数默认值（含 autostart: false 对齐 Nav2）",
       symbols: [
@@ -380,7 +410,7 @@
     {
       path: "CMakeLists.txt",
       group: "ros",
-      lines: 278,
+      lines: 282,
       chapter: "ch08",
       role: "core / sim_lib / node_component / executable / 9 组 gtest 与严格编译告警配置",
       symbols: [
@@ -626,7 +656,7 @@
     {
       path: "include/scan_localizer/blackbox_recorder.hpp",
       group: "core",
-      lines: 171,
+      lines: 173,
       chapter: "ch07",
       role: "低内存环形缓冲黑匣子接口：固定尺寸扫描/里程计快照、紧凑二进制读写与触发状态机",
       symbols: [
@@ -637,7 +667,7 @@
     {
       path: "src/blackbox_recorder.cpp",
       group: "core",
-      lines: 655,
+      lines: 673,
       chapter: "ch07",
       role: "黑匣子环形缓冲、SLOCBB01 二进制读写、JSON 摘要与后台配额轮转实现",
       symbols: [
