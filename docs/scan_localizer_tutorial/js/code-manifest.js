@@ -34,7 +34,7 @@
     {
       path: "include/scan_localizer/core_api.hpp",
       group: "core",
-      lines: 31,
+      lines: 32,
       chapter: "ch01",
       role: "稳定核心公共 API 单头聚合入口（零 ROS 依赖）",
       symbols: [
@@ -49,6 +49,26 @@
       role: "无 ROS 核心日志回调钩子（供 ROS 节点或外部宿主接管诊断）",
       symbols: [
         { name: "set_log_callback / log_message", range: "34-38", desc: "线程安全日志分发接口" },
+      ],
+    },
+    {
+      path: "include/scan_localizer/version.hpp",
+      group: "core",
+      lines: 44,
+      chapter: "ch10",
+      role: "编译期版本信息接口（语义版本 + Git 短提交 + 本地脏改动短哈希）",
+      symbols: [
+        { name: "version_string / version_banner", range: "34-39", desc: "可被 strings | grep version 检索的嵌入标识" },
+      ],
+    },
+    {
+      path: "src/version.cpp",
+      group: "core",
+      lines: 67,
+      chapter: "ch10",
+      role: "编译期版本信息与只读段保留标识实现",
+      symbols: [
+        { name: "version_banner", range: "55-58", desc: "返回 scan_localizer_version=... 嵌入串" },
       ],
     },
     {
@@ -197,7 +217,7 @@
     {
       path: "src/localizer_core.cpp",
       group: "core",
-      lines: 820,
+      lines: 822,
       chapter: "ch07",
       role: "4D SE(2)+Bias EKF、Joseph 协方差、四道门控、静止锁死松弛与跳变保护实现",
       symbols: [
@@ -253,7 +273,7 @@
     {
       path: "src/localizer_node.cpp",
       group: "ros",
-      lines: 1376,
+      lines: 1380,
       chapter: "ch08",
       role: "生命周期治理、锁外构场热切图、TF2 3D 外参、Odom 插值、热调参与 6×6 协方差发布",
       symbols: [
@@ -310,7 +330,7 @@
     {
       path: "CMakeLists.txt",
       group: "ros",
-      lines: 246,
+      lines: 272,
       chapter: "ch08",
       role: "core / sim_lib / node_component / executable / 9 组 gtest 与严格编译告警配置",
       symbols: [
@@ -326,6 +346,16 @@
       role: "独立无 ROS CMake find_package(scan_localizer) 配置模板",
       symbols: [
         { name: "scan_localizerConfig.cmake.in", range: "1-8", desc: "导出 scan_localizer::scan_localizer_core 目标" },
+      ],
+    },
+    {
+      path: "cmake/gen_version.cmake",
+      group: "build",
+      lines: 91,
+      chapter: "ch10",
+      role: "构建期自动生成版本号、Git 短 commit 与本地脏改动短哈希",
+      symbols: [
+        { name: "gen_version.cmake", range: "1-88", desc: "生成 version_info.hpp（仅内容变化时重写）" },
       ],
     },
     {
@@ -467,7 +497,7 @@
     {
       path: "test/test_localizer_core.cpp",
       group: "sim_test",
-      lines: 1735,
+      lines: 1752,
       chapter: "ch07",
       role: "4D EKF 零偏收敛、门控、走廊滑移、静止松弛与对称走廊防误跳单测 (14 cases)",
       symbols: [
