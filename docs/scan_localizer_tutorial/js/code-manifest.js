@@ -22,7 +22,7 @@
     {
       path: "include/scan_localizer/se2.hpp",
       group: "geometry",
-      lines: 154,
+      lines: 164,
       chapter: "ch01",
       role: "公共几何底座：wrap_angle、SE(2) 群位姿 Pose2、点云与缓冲复用 transform_scan",
       symbols: [
@@ -104,7 +104,7 @@
     {
       path: "src/scan_filter.cpp",
       group: "core",
-      lines: 92,
+      lines: 102,
       chapter: "ch02",
       role: "车体自遮挡裁剪与邻域孤立飞点滤波实现",
       symbols: [
@@ -114,7 +114,7 @@
     {
       path: "test/test_pose_persistence_and_scan_filter.cpp",
       group: "test",
-      lines: 116,
+      lines: 160,
       chapter: "ch09",
       role: "地图哈希、断电记忆与激光前处理单元测试",
       symbols: [
@@ -134,7 +134,7 @@
     {
       path: "src/semantic_zone.cpp",
       group: "core",
-      lines: 858,
+      lines: 862,
       chapter: "ch08",
       role: "零第三方依赖 JSON 解析器、多边形滞回判定与语义区域策略实现",
       symbols: [
@@ -272,7 +272,7 @@
     {
       path: "src/beam_physics.cpp",
       group: "core",
-      lines: 267,
+      lines: 278,
       desc: "四态物理波束评估与可见性一致性检验（从 matchers.cpp 拆分）",
       symbols: [
         { name: "evaluate_beam_physics", range: "40-250", desc: "SDF 球面跳跃追踪四态物理波束统计" },
@@ -352,7 +352,7 @@
     {
       path: "include/scan_localizer/localizer_node.hpp",
       group: "ros",
-      lines: 329,
+      lines: 346,
       chapter: "ch08",
       role: "ROS 2 Jazzy Lifecycle 组件节点接口、回调组、快照与话题服务声明",
       symbols: [
@@ -373,7 +373,7 @@
     {
       path: "src/localizer_node.cpp",
       group: "ros",
-      lines: 1765,
+      lines: 1953,
       chapter: "ch08",
       role: "生命周期治理、锁外构场热切图、TF2 3D 外参、Odom 插值、热调参与 6×6 协方差发布",
       symbols: [
@@ -389,7 +389,7 @@
     {
       path: "src/localizer_node_params.cpp",
       group: "ros",
-      lines: 883,
+      lines: 893,
       desc: "LocalizerNode 全量参数声明、校验与动态热更新实现（从 localizer_node.cpp 拆分）",
       symbols: [
         { name: "LocalizerNode::declareParameters", range: "43-155", desc: "全量 66 项 ROS 2 参数声明" },
@@ -400,7 +400,7 @@
     {
       path: "config/localizer.yaml",
       group: "ros",
-      lines: 118,
+      lines: 120,
       chapter: "ch08",
       role: "全部 52 项节点生产参数默认值（含 autostart: false 对齐 Nav2）",
       symbols: [
@@ -410,7 +410,7 @@
     {
       path: "config/localizer_prod.yaml",
       group: "ros",
-      lines: 119,
+      lines: 121,
       chapter: "ch08",
       role: "量产开箱预设参数（开启恢复滞回、断流看门狗、黑匣子与持久化）",
       symbols: [
