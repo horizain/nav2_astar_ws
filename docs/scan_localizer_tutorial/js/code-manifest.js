@@ -306,7 +306,7 @@
     {
       path: "include/scan_localizer/localizer_core.hpp",
       group: "core",
-      lines: 253,
+      lines: 258,
       chapter: "ch07",
       role: "ROS 无关核心状态机：4 状态各向异性 EKF [x,y,θ,b_g]^T、门控与多假设队列",
       symbols: [
@@ -317,7 +317,7 @@
     {
       path: "src/localizer_core.cpp",
       group: "core",
-      lines: 822,
+      lines: 846,
       chapter: "ch07",
       role: "4D SE(2)+Bias EKF、Joseph 协方差、四道门控、静止锁死松弛与跳变保护实现",
       symbols: [
@@ -340,7 +340,7 @@
     {
       path: "src/hypothesis_tracker.cpp",
       group: "core",
-      lines: 888,
+      lines: 916,
       desc: "LocalizerCore 多假设序贯贝叶斯队列、异常监测与全局重定位恢复（从 localizer_core.cpp 拆分）",
       symbols: [
         { name: "LocalizerCore::try_promote_hypotheses", range: "100-420", desc: "运动门控 SPRT 多假设晋升与连续性保护" },
@@ -389,7 +389,7 @@
     {
       path: "src/localizer_node_params.cpp",
       group: "ros",
-      lines: 795,
+      lines: 849,
       desc: "LocalizerNode 全量参数声明、校验与动态热更新实现（从 localizer_node.cpp 拆分）",
       symbols: [
         { name: "LocalizerNode::declareParameters", range: "43-155", desc: "全量 66 项 ROS 2 参数声明" },
@@ -400,7 +400,7 @@
     {
       path: "config/localizer.yaml",
       group: "ros",
-      lines: 108,
+      lines: 112,
       chapter: "ch08",
       role: "全部 52 项节点生产参数默认值（含 autostart: false 对齐 Nav2）",
       symbols: [
@@ -597,7 +597,7 @@
     {
       path: "test/test_localizer_core.cpp",
       group: "sim_test",
-      lines: 1752,
+      lines: 1867,
       chapter: "ch07",
       role: "4D EKF 零偏收敛、门控、走廊滑移、静止松弛与对称走廊防误跳单测 (14 cases)",
       symbols: [
