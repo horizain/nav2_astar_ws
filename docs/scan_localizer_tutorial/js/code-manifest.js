@@ -380,7 +380,7 @@
     {
       path: "CMakeLists.txt",
       group: "ros",
-      lines: 277,
+      lines: 278,
       chapter: "ch08",
       role: "core / sim_lib / node_component / executable / 9 组 gtest 与严格编译告警配置",
       symbols: [
@@ -648,7 +648,7 @@
     {
       path: "test/test_blackbox_recorder.cpp",
       group: "tests",
-      lines: 448,
+      lines: 623,
       chapter: "ch09",
       role: "黑匣子模块单元测试：二进制往返、前后窗切片、大点云降采样、冷却防风暴与磁盘配额",
       symbols: [
