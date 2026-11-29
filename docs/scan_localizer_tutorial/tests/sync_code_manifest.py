@@ -56,7 +56,7 @@ def check_yaml_node_param_parity() -> bool:
         p.read_text(encoding="utf-8") for p in params_srcs if p.is_file()
     )
     declared = set(
-        re.findall(r'declare_parameter<[^>]+>\(\s*"([^"]+)"', combined_cpp)
+        re.findall(r'declare_parameter<[^;()]+>\(\s*"([^"]+)"', combined_cpp)
     )
     yaml_keys = set()
     for line in yaml_path.read_text(encoding="utf-8").splitlines():
