@@ -34,7 +34,7 @@
     {
       path: "include/scan_localizer/core_api.hpp",
       group: "core",
-      lines: 32,
+      lines: 34,
       chapter: "ch01",
       role: "稳定核心公共 API 单头聚合入口（零 ROS 依赖）",
       symbols: [
@@ -72,6 +72,56 @@
       ],
     },
     {
+      path: "include/scan_localizer/pose_persistence.hpp",
+      group: "core",
+      lines: 50,
+      chapter: "ch09",
+      role: "断电记忆 / 冷启动锚点持久化接口（原子落盘 + map_hash 校验）",
+      symbols: [
+        { name: "save_persisted_pose / load_persisted_pose", range: "34-46", desc: "跨重启位姿持久化读写" },
+      ],
+    },
+    {
+      path: "src/pose_persistence.cpp",
+      group: "core",
+      lines: 181,
+      chapter: "ch09",
+      role: "断电记忆原子落盘与 JSON 解析实现",
+      symbols: [
+        { name: "save_persisted_pose", range: "76-125", desc: "tmp+rename 原子写入防掉电损坏" },
+      ],
+    },
+    {
+      path: "include/scan_localizer/scan_filter.hpp",
+      group: "core",
+      lines: 53,
+      chapter: "ch02",
+      role: "可插拔激光前处理过滤接口（自遮挡裁剪 + 孤立飞点滤波）",
+      symbols: [
+        { name: "filter_scan", range: "47-48", desc: "零 ROS 依赖前处理入口" },
+      ],
+    },
+    {
+      path: "src/scan_filter.cpp",
+      group: "core",
+      lines: 88,
+      chapter: "ch02",
+      role: "车体自遮挡裁剪与邻域孤立飞点滤波实现",
+      symbols: [
+        { name: "filter_scan", range: "25-80", desc: "两级 O(N) 扫描过滤" },
+      ],
+    },
+    {
+      path: "test/test_pose_persistence_and_scan_filter.cpp",
+      group: "test",
+      lines: 109,
+      chapter: "ch09",
+      role: "地图哈希、断电记忆与激光前处理单元测试",
+      symbols: [
+        { name: "PosePersistenceTest / ScanFilterTest", range: "27-101", desc: "验证 map_hash、原子读写与飞点过滤" },
+      ],
+    },
+    {
       path: "src/logging.cpp",
       group: "core",
       lines: 69,
@@ -106,7 +156,7 @@
     {
       path: "include/scan_localizer/map_field.hpp",
       group: "geometry",
-      lines: 264,
+      lines: 268,
       chapter: "ch02",
       role: "OccupancyGrid 坐标换算与 MapField（EDT→SDF→似然场→swmax 金字塔）接口",
       symbols: [
@@ -117,7 +167,7 @@
     {
       path: "src/map_field.cpp",
       group: "geometry",
-      lines: 797,
+      lines: 821,
       chapter: "ch02",
       role: "双向 Meijster/FH EDT、SDF 双线性梯度、似然场与 2^k 滑窗最大值栈构建",
       symbols: [
@@ -252,7 +302,7 @@
     {
       path: "include/scan_localizer/localizer_node.hpp",
       group: "ros",
-      lines: 276,
+      lines: 284,
       chapter: "ch08",
       role: "ROS 2 Jazzy Lifecycle 组件节点接口、回调组、快照与话题服务声明",
       symbols: [
@@ -273,7 +323,7 @@
     {
       path: "src/localizer_node.cpp",
       group: "ros",
-      lines: 1380,
+      lines: 1429,
       chapter: "ch08",
       role: "生命周期治理、锁外构场热切图、TF2 3D 外参、Odom 插值、热调参与 6×6 协方差发布",
       symbols: [
@@ -289,7 +339,7 @@
     {
       path: "src/localizer_node_params.cpp",
       group: "ros",
-      lines: 738,
+      lines: 782,
       desc: "LocalizerNode 全量参数声明、校验与动态热更新实现（从 localizer_node.cpp 拆分）",
       symbols: [
         { name: "LocalizerNode::declareParameters", range: "43-155", desc: "全量 66 项 ROS 2 参数声明" },
@@ -300,7 +350,7 @@
     {
       path: "config/localizer.yaml",
       group: "ros",
-      lines: 99,
+      lines: 105,
       chapter: "ch08",
       role: "全部 52 项节点生产参数默认值（含 autostart: false 对齐 Nav2）",
       symbols: [
@@ -330,7 +380,7 @@
     {
       path: "CMakeLists.txt",
       group: "ros",
-      lines: 272,
+      lines: 277,
       chapter: "ch08",
       role: "core / sim_lib / node_component / executable / 9 组 gtest 与严格编译告警配置",
       symbols: [
@@ -576,7 +626,7 @@
     {
       path: "include/scan_localizer/blackbox_recorder.hpp",
       group: "core",
-      lines: 167,
+      lines: 171,
       chapter: "ch07",
       role: "低内存环形缓冲黑匣子接口：固定尺寸扫描/里程计快照、紧凑二进制读写与触发状态机",
       symbols: [
@@ -587,7 +637,7 @@
     {
       path: "src/blackbox_recorder.cpp",
       group: "core",
-      lines: 643,
+      lines: 655,
       chapter: "ch07",
       role: "黑匣子环形缓冲、SLOCBB01 二进制读写、JSON 摘要与后台配额轮转实现",
       symbols: [
