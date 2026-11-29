@@ -440,11 +440,41 @@
     {
       path: "config/localizer_prod.yaml",
       group: "ros",
-      lines: 121,
+      lines: 21,
       chapter: "ch08",
-      role: "量产开箱预设参数（开启恢复滞回、断流看门狗、黑匣子与持久化）",
+      role: "量产安全差量覆写层（叠加在 config/localizer.yaml 之上）",
       symbols: [
-        { name: "production hardened defaults", range: "1-114", desc: "与 config/localizer.yaml 参数键全量对齐" },
+        { name: "production hardened delta", range: "1-20", desc: "仅覆写滞回、看门狗、内存上限、黑匣子与持久化" },
+      ],
+    },
+    {
+      path: "config/profiles/rk3399.yaml",
+      group: "ros",
+      lines: 10,
+      chapter: "ch08",
+      role: "RK3399/RPi4 嵌入式算力与内存差量预设层",
+      symbols: [
+        { name: "rk3399 delta profile", range: "1-10", desc: "降采样、绑核、金字塔封顶与 384MB 护栏" },
+      ],
+    },
+    {
+      path: "config/profiles/dual_lidar_agv.yaml",
+      group: "ros",
+      lines: 8,
+      chapter: "ch08",
+      role: "双斜对角激光 AGV 差量预设层",
+      symbols: [
+        { name: "dual_lidar_agv delta profile", range: "1-8", desc: "双雷达话题、IMU 融合与自遮挡裁剪" },
+      ],
+    },
+    {
+      path: "config/profiles/site_override.example.yaml",
+      group: "ros",
+      lines: 11,
+      chapter: "ch08",
+      role: "现场交付单机覆写层模板（仅含 7 项常调部署参数）",
+      symbols: [
+        { name: "site override template", range: "1-11", desc: "地图路径、外参与持久目录覆写示例" },
       ],
     },
     {
@@ -460,7 +490,7 @@
     {
       path: "launch/localizer.launch.py",
       group: "ros",
-      lines: 93,
+      lines: 127,
       chapter: "ch08",
       role: "面向实机与 Nav2 集成的生产级 Launch 脚本（无仿真源）",
       symbols: [
