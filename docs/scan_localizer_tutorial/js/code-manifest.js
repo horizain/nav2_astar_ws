@@ -154,7 +154,7 @@
     {
       path: "tools/analyze_map_zones.py",
       group: "tool",
-      lines: 564,
+      lines: 557,
       chapter: "ch08",
       role: "离线地图体检与走廊自动识别 CLI（激光可见域 Fisher 信息矩阵 + zones.json 与 PNG 热力图导出）",
       symbols: [
