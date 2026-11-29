@@ -408,6 +408,16 @@
       ],
     },
     {
+      path: "config/localizer_prod.yaml",
+      group: "ros",
+      lines: 114,
+      chapter: "ch08",
+      role: "量产开箱预设参数（开启恢复滞回、断流看门狗、黑匣子与持久化）",
+      symbols: [
+        { name: "production hardened defaults", range: "1-114", desc: "与 config/localizer.yaml 参数键全量对齐" },
+      ],
+    },
+    {
       path: "launch/demo.launch.py",
       group: "ros",
       lines: 103,
