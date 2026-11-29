@@ -84,7 +84,7 @@
     {
       path: "src/pose_persistence.cpp",
       group: "core",
-      lines: 181,
+      lines: 225,
       chapter: "ch09",
       role: "断电记忆原子落盘与 JSON 解析实现",
       symbols: [
@@ -114,7 +114,7 @@
     {
       path: "test/test_pose_persistence_and_scan_filter.cpp",
       group: "test",
-      lines: 109,
+      lines: 116,
       chapter: "ch09",
       role: "地图哈希、断电记忆与激光前处理单元测试",
       symbols: [
@@ -352,7 +352,7 @@
     {
       path: "include/scan_localizer/localizer_node.hpp",
       group: "ros",
-      lines: 297,
+      lines: 303,
       chapter: "ch08",
       role: "ROS 2 Jazzy Lifecycle 组件节点接口、回调组、快照与话题服务声明",
       symbols: [
@@ -373,7 +373,7 @@
     {
       path: "src/localizer_node.cpp",
       group: "ros",
-      lines: 1546,
+      lines: 1621,
       chapter: "ch08",
       role: "生命周期治理、锁外构场热切图、TF2 3D 外参、Odom 插值、热调参与 6×6 协方差发布",
       symbols: [
@@ -389,7 +389,7 @@
     {
       path: "src/localizer_node_params.cpp",
       group: "ros",
-      lines: 849,
+      lines: 861,
       desc: "LocalizerNode 全量参数声明、校验与动态热更新实现（从 localizer_node.cpp 拆分）",
       symbols: [
         { name: "LocalizerNode::declareParameters", range: "43-155", desc: "全量 66 项 ROS 2 参数声明" },
@@ -400,7 +400,7 @@
     {
       path: "config/localizer.yaml",
       group: "ros",
-      lines: 112,
+      lines: 113,
       chapter: "ch08",
       role: "全部 52 项节点生产参数默认值（含 autostart: false 对齐 Nav2）",
       symbols: [
