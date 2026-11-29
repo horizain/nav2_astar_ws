@@ -32,6 +32,36 @@
       ],
     },
     {
+      path: "include/scan_localizer/core_api.hpp",
+      group: "core",
+      lines: 31,
+      chapter: "ch01",
+      role: "稳定核心公共 API 单头聚合入口（零 ROS 依赖）",
+      symbols: [
+        { name: "core_api.hpp", range: "1-31", desc: "聚合无 ROS 核心定位与工具头" },
+      ],
+    },
+    {
+      path: "include/scan_localizer/logging.hpp",
+      group: "core",
+      lines: 42,
+      chapter: "ch09",
+      role: "无 ROS 核心日志回调钩子（供 ROS 节点或外部宿主接管诊断）",
+      symbols: [
+        { name: "set_log_callback / log_message", range: "34-38", desc: "线程安全日志分发接口" },
+      ],
+    },
+    {
+      path: "src/logging.cpp",
+      group: "core",
+      lines: 69,
+      chapter: "ch09",
+      role: "核心库线程安全日志分发实现",
+      symbols: [
+        { name: "log_message", range: "52-65", desc: "未注册回调时近零开销快路径" },
+      ],
+    },
+    {
       path: "include/scan_localizer/map_io.hpp",
       group: "geometry",
       lines: 46,
@@ -44,7 +74,7 @@
     {
       path: "src/map_io.cpp",
       group: "geometry",
-      lines: 484,
+      lines: 489,
       chapter: "ch01",
       role: "PGM P5/P2 严格解析、扁平 YAML 解析与双向 Y 轴翻转实现",
       symbols: [
@@ -67,7 +97,7 @@
     {
       path: "src/map_field.cpp",
       group: "geometry",
-      lines: 781,
+      lines: 797,
       chapter: "ch02",
       role: "双向 Meijster/FH EDT、SDF 双线性梯度、似然场与 2^k 滑窗最大值栈构建",
       symbols: [
@@ -223,7 +253,7 @@
     {
       path: "src/localizer_node.cpp",
       group: "ros",
-      lines: 1361,
+      lines: 1376,
       chapter: "ch08",
       role: "生命周期治理、锁外构场热切图、TF2 3D 外参、Odom 插值、热调参与 6×6 协方差发布",
       symbols: [
@@ -280,7 +310,7 @@
     {
       path: "CMakeLists.txt",
       group: "ros",
-      lines: 223,
+      lines: 224,
       chapter: "ch08",
       role: "core / sim_lib / node_component / executable / 9 组 gtest 与严格编译告警配置",
       symbols: [
@@ -387,7 +417,7 @@
     {
       path: "test/test_map_io.cpp",
       group: "sim_test",
-      lines: 409,
+      lines: 432,
       chapter: "ch01",
       role: "PGM P2/P5、Y 轴翻转、CRLF、格式错误拒绝与 YAML 解析单测 (6 cases)",
       symbols: [
@@ -517,7 +547,7 @@
     {
       path: "src/blackbox_recorder.cpp",
       group: "core",
-      lines: 618,
+      lines: 641,
       chapter: "ch07",
       role: "黑匣子环形缓冲、SLOCBB01 二进制读写、JSON 摘要与后台配额轮转实现",
       symbols: [
@@ -528,7 +558,7 @@
     {
       path: "test/test_blackbox_recorder.cpp",
       group: "tests",
-      lines: 364,
+      lines: 396,
       chapter: "ch09",
       role: "黑匣子模块单元测试：二进制往返、前后窗切片、大点云降采样、冷却防风暴与磁盘配额",
       symbols: [
@@ -550,7 +580,7 @@
     {
       path: "src/async_global_worker.cpp",
       group: "core",
-      lines: 234,
+      lines: 249,
       chapter: "ch08",
       role: "AsyncGlobalWorker 实现：pthread_setaffinity_np 绑核、setpriority 降权与自适应角步长",
       symbols: [
