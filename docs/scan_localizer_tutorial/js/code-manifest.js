@@ -134,7 +134,7 @@
     {
       path: "src/semantic_zone.cpp",
       group: "core",
-      lines: 864,
+      lines: 858,
       chapter: "ch08",
       role: "零第三方依赖 JSON 解析器、多边形滞回判定与语义区域策略实现",
       symbols: [
