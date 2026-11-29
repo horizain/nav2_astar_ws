@@ -310,12 +310,22 @@
     {
       path: "CMakeLists.txt",
       group: "ros",
-      lines: 224,
+      lines: 246,
       chapter: "ch08",
       role: "core / sim_lib / node_component / executable / 9 组 gtest 与严格编译告警配置",
       symbols: [
         { name: "scan_localizer_core / scan_localizer_sim_lib", range: "1-120", desc: "生产核与仿真工具解耦与 -Wall -Wextra -Wpedantic" },
         { name: "BUILD_TESTING gtest + ament_lint", range: "121-208", desc: "9 个 gtest 套件与 lint 目标注册" },
+      ],
+    },
+    {
+      path: "cmake/scan_localizerConfig.cmake.in",
+      group: "build",
+      lines: 8,
+      chapter: "ch10",
+      role: "独立无 ROS CMake find_package(scan_localizer) 配置模板",
+      symbols: [
+        { name: "scan_localizerConfig.cmake.in", range: "1-8", desc: "导出 scan_localizer::scan_localizer_core 目标" },
       ],
     },
     {
@@ -417,7 +427,7 @@
     {
       path: "test/test_map_io.cpp",
       group: "sim_test",
-      lines: 432,
+      lines: 476,
       chapter: "ch01",
       role: "PGM P2/P5、Y 轴翻转、CRLF、格式错误拒绝与 YAML 解析单测 (6 cases)",
       symbols: [
@@ -558,7 +568,7 @@
     {
       path: "test/test_blackbox_recorder.cpp",
       group: "tests",
-      lines: 396,
+      lines: 447,
       chapter: "ch09",
       role: "黑匣子模块单元测试：二进制往返、前后窗切片、大点云降采样、冷却防风暴与磁盘配额",
       symbols: [

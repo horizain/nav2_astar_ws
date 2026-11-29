@@ -61,6 +61,31 @@ jobs:
           ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 \
             ctest --test-dir /tmp/sloc_asan --output-on-failure
 
+  core-tsan:
+    name: Core Unit Tests (TSan)
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cmake g++ libeigen3-dev libgtest-dev
+
+      - name: Build & run concurrency/core tests under ThreadSanitizer
+        run: |
+          set -e
+          cmake -S src/scan_localizer -B /tmp/sloc_tsan \
+            -DSLOC_BUILD_ROS=OFF -DBUILD_TESTING=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DCMAKE_CXX_FLAGS="-O1 -g -fno-omit-frame-pointer -fsanitize=thread" \
+            -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=thread"
+          cmake --build /tmp/sloc_tsan -j"$(nproc)"
+          TSAN_OPTIONS="halt_on_error=1:second_deadlock_stack=1" \
+            setarch "$(uname -m)" -R ctest --test-dir /tmp/sloc_tsan \
+            -R "test_async_global_worker|test_blackbox_recorder|test_odom_sync_buffer|test_localizer_core|test_map_io" \
+            --output-on-failure
+
   aarch64-cross-compile:
     name: ARM64 (RK3399 NEON) Cross-Compile
     runs-on: ubuntu-24.04
