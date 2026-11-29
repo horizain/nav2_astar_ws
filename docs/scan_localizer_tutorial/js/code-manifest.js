@@ -152,6 +152,26 @@
       ],
     },
     {
+      path: "tools/analyze_map_zones.py",
+      group: "tool",
+      lines: 557,
+      chapter: "ch08",
+      role: "离线地图体检与走廊自动识别 CLI（激光可见域 Fisher 信息矩阵 + zones.json 与 PNG 热力图导出）",
+      symbols: [
+        { name: "analyze_corridors", range: "210-310", desc: "基于 2D 射线法向信息矩阵聚类长走廊退化区" },
+      ],
+    },
+    {
+      path: "test/test_analyze_map_zones.py",
+      group: "test",
+      lines: 118,
+      chapter: "ch09",
+      role: "离线地图体检脚本单元测试（map_hash、长走廊检出、方房零误报与 PNG 导出）",
+      symbols: [
+        { name: "AnalyzeMapZonesTest", range: "55-110", desc: "校验离线体检全链路" },
+      ],
+    },
+    {
       path: "src/logging.cpp",
       group: "core",
       lines: 69,
