@@ -21,7 +21,8 @@ jobs:
       - name: Install vcstool
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq python3-vcstool
+          sudo apt-get install -y -qq python3-pip
+          python3 -m pip install --break-system-packages -q vcstool
 
       - name: Import external packages via vcstool (workspace.repos)
         run: |
