@@ -44,7 +44,7 @@
     {
       path: "src/localizer_pipeline.cpp",
       group: "core",
-      lines: 413,
+      lines: 414,
       chapter: "ch08",
       role: "LocalizerPipeline 非 ROS 宿主端到端定位编排实现",
       symbols: [
