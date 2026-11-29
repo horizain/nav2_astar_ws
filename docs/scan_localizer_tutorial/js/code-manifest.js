@@ -317,7 +317,7 @@
     {
       path: "src/localizer_core.cpp",
       group: "core",
-      lines: 846,
+      lines: 853,
       chapter: "ch07",
       role: "4D SE(2)+Bias EKF、Joseph 协方差、四道门控、静止锁死松弛与跳变保护实现",
       symbols: [
