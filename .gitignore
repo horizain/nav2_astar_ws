@@ -33,3 +33,7 @@ src/laser_prep_lab/out_*/
 # 实验运行增量产物（历史证据已在 docs/results/ 中 curated，不入库）
 docs/results/**/*.log
 docs/results/lesson_runs/**/events.jsonl.gz
+
+# 通过 vcstool (workspace.repos) 拉取的独立仓库
+src/scan_localizer/
+src/robot_resource_governor/

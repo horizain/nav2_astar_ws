@@ -45,7 +45,13 @@ def main() -> int:
     # 1. Check all files under src/scan_localizer are present in code-manifest.js
     manifest_text = (TUTORIAL_DIR / "js" / "code-manifest.js").read_text(encoding="utf-8")
     manifest_paths = set(re.findall(r'path:\s*"([^"]+)"', manifest_text))
-    actual_paths = {p.relative_to(PKG_ROOT).as_posix() for p in PKG_ROOT.rglob("*") if p.is_file()}
+    standalone_meta = {".gitignore", "CONTRIBUTING.md", "LICENSE"}
+    actual_paths = {
+        rel for p in PKG_ROOT.rglob("*")
+        if p.is_file()
+        for rel in [p.relative_to(PKG_ROOT).as_posix()]
+        if not rel.startswith(".git/") and not rel.startswith(".github/") and rel not in standalone_meta
+    }
 
     missing_in_manifest = sorted(actual_paths - manifest_paths)
     extra_in_manifest = sorted(manifest_paths - actual_paths)

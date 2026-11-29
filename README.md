@@ -23,6 +23,9 @@
 ```bash
 cd ~/ros2_ws/src/nav2_astar_ws
 
+# 0. 可选：通过 vcstool 拉取已拆分的独立仓库（scan_localizer / robot_resource_governor）
+vcs import src < workspace.repos
+
 # 1. 编译
 source /opt/ros/jazzy/setup.bash
 source ~/ros2_ws/install/setup.bash

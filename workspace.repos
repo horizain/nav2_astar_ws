@@ -1,0 +1,9 @@
+repositories:
+  scan_localizer:
+    type: git
+    url: https://github.com/horizain/scan_localizer.git
+    version: main
+  robot_resource_governor:
+    type: git
+    url: https://github.com/horizain/robot_resource_governor.git
+    version: main
